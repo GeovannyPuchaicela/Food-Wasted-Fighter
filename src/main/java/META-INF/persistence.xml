@@ -1,0 +1,26 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!-- Canonical persistence.xml copy for IDE validation. Runtime canonical file is src/main/resources/META-INF/persistence.xml -->
+<persistence version="3.0" xmlns="https://jakarta.ee/xml/ns/persistence" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:schemaLocation="https://jakarta.ee/xml/ns/persistence https://jakarta.ee/xml/ns/persistence/persistence_3_0.xsd">
+	<persistence-unit name="persistencia">
+		<provider>org.eclipse.persistence.jpa.PersistenceProvider</provider>
+		<!-- Explicit entity class entries -->
+		<class>modelo.entidades.Alimento</class>
+		<!-- Allow scanning of classes on the classpath if not explicitly listed -->
+		<exclude-unlisted-classes>false</exclude-unlisted-classes>
+		<properties>
+			<!-- Logging -->
+			<property name="eclipselink.logging.level" value="FINE"/>
+			<property name="eclipselink.logging.level.sql" value="FINE"/>
+			<!-- Disable weaving to avoid issues with newer JVMs / when weaving agent is not configured -->
+			<property name="eclipselink.weaving" value="false"/>
+			<!-- Use 127.0.0.1 and default MySQL port 3306. If you have no password for root, leave it empty here,
+			     but it's strongly recommended to create a non-root user for the application. -->
+			<property name="jakarta.persistence.jdbc.url" value="jdbc:mysql://127.0.0.1:3306/foodwastedb?useSSL=false&amp;allowPublicKeyRetrieval=true&amp;serverTimezone=UTC"/>
+			<property name="jakarta.persistence.jdbc.user" value="root"/>
+			<property name="jakarta.persistence.jdbc.password" value=""/>
+			<property name="jakarta.persistence.jdbc.driver" value="com.mysql.cj.jdbc.Driver"/>
+			
+			<property name="eclipselink.ddl-generation" value="create-tables" />
+		</properties>
+	</persistence-unit>
+</persistence>
